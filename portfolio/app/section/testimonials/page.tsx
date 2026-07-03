@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion'; // 1. Added Variants here
 import { Terminal } from "lucide-react";
 
 const TESTIMONIALS_DATA = [
@@ -28,41 +28,40 @@ const TESTIMONIALS_DATA = [
   }
 ];
 
+// 2. Applied the Variants type to your objects
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { 
+      staggerChildren: 0.12, 
+      delayChildren: 0.1 
+    }
+  }
+};
+
+const cardVariants: Variants = {
+  hidden: { 
+    opacity: 0, 
+    filter: "blur(6px)",
+    scale: 0.98
+  },
+  visible: {
+    opacity: 1,
+    filter: "blur(0px)",
+    scale: 1,
+    transition: { 
+      duration: 0.55, 
+      ease: "easeInOut" 
+    }
+  }
+};
+
 export default function Testimonials() {
-  // Balanced container cascade parameters
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { 
-        staggerChildren: 0.12, // Sequential decryption delay pattern
-        delayChildren: 0.1 
-      }
-    }
-  };
-
-  // Cryptographic decryption fade + blur variant
-  const cardVariants = {
-    hidden: { 
-      opacity: 0, 
-      filter: "blur(6px)",
-      scale: 0.98
-    },
-    visible: {
-      opacity: 1,
-      filter: "blur(0px)",
-      scale: 1,
-      transition: { 
-        duration: 0.55, 
-        ease: "easeInOut" 
-      }
-    }
-  };
-
   return (
     <section id="testimonials" className="bg-[#111] py-16 px-6 border-t border-zinc-900 font-mono relative">
       
-      {/* 1. TOP SECTION TECHNICAL ACCENT BAR */}
+      {/* Top Section */}
       <div className="w-full max-w-6xl mx-auto flex justify-between items-center border-b border-zinc-800 pb-4 mb-12 text-xs text-zinc-500 tracking-widest">
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 bg-red-600 animate-pulse rounded-full" />
@@ -80,7 +79,7 @@ export default function Testimonials() {
         </h2>
       </div>
 
-      {/* 2. DECRYPTION MATRIX REVEAL GRID */}
+      {/* Reveal Grid */}
       <motion.div 
         className="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5 relative z-10"
         variants={containerVariants}
@@ -92,14 +91,12 @@ export default function Testimonials() {
           <motion.div 
             key={client.id} 
             variants={cardVariants}
-            whileHover={{ y: -5 }} // Clean elevation layout response on desktop hover assets
+            whileHover={{ y: -5 }}
             className="group relative bg-zinc-950/40 border border-zinc-900 hover:border-red-600/40 p-6 flex flex-col justify-between gap-6 transition-all duration-300"
           >
-            {/* Tech Corner Brackets */}
             <span className="absolute top-0 left-0 w-1.5 h-1.5 border-t border-l border-zinc-800 group-hover:border-red-600 transition-colors duration-300" />
             <span className="absolute bottom-0 right-0 w-1.5 h-1.5 border-b border-r border-zinc-800 group-hover:border-red-600 transition-colors duration-300" />
 
-            {/* Upper Telemetry Header */}
             <div className="w-full flex justify-between items-center text-[9px] text-zinc-600 tracking-wider">
               <div className="flex items-center gap-1.5">
                 <Terminal className="w-3 h-3 text-zinc-700 group-hover:text-red-500 transition-colors" />
@@ -108,14 +105,12 @@ export default function Testimonials() {
               <span>[SECURE_AUTH]</span>
             </div>
 
-            {/* Testimonial Core Quote Block */}
             <div className="flex-grow">
               <p className="text-zinc-400 group-hover:text-zinc-300 text-xs md:text-sm tracking-wide leading-relaxed font-sans normal-case border-l border-zinc-800 group-hover:border-red-900/60 pl-3 transition-colors duration-300">
                 "{client.quote}"
               </p>
             </div>
 
-            {/* User Identity Profile Component */}
             <div className="flex items-center gap-4 border-t border-zinc-900/60 pt-4 mt-2">
               <div className="w-16 h-16 rounded-xs border border-zinc-800 group-hover:border-zinc-700 bg-black/50 overflow-hidden flex-shrink-0 p-0.5 transition-colors duration-300">
                 <img 
@@ -133,17 +128,14 @@ export default function Testimonials() {
                 </p>
               </div>
             </div>
-
           </motion.div>
         ))}
       </motion.div>
 
-      {/* 3. LOWER SECTION TERMINATION ACCENT */}
       <div className="w-full max-w-6xl mx-auto flex justify-between items-center border-t border-zinc-900 pt-4 mt-16 text-[9px] text-zinc-600 tracking-widest">
         <div>// END_OF_VERIFIED_DEVICES_LOG</div>
         <div className="w-12 h-[1px] bg-red-600/40" />
       </div>
-
     </section>
   );
 }

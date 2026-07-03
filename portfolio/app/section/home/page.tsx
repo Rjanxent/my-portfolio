@@ -1,38 +1,37 @@
 "use client";
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion'; // Add Variants here
 import Navbar from '../../components/nav';
 import ParticleBackground from '../../components/ParticleBackground';
 
+// Apply the type to your objects
+const frameFade: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.8, ease: "linear" as const } }
+};
+
+const textExpand: Variants = {
+  hidden: { opacity: 0, letterSpacing: "0rem", filter: "blur(8px)" },
+  visible: { 
+    opacity: 1, 
+    letterSpacing: "2rem", 
+    filter: "blur(0px)",
+    transition: { duration: 1.2, ease: [0.25, 1, 0.5, 1], delay: 0.1 } 
+  }
+};
+
+const textExpandRight: Variants = {
+  hidden: { opacity: 0, letterSpacing: "0rem", filter: "blur(8px)" },
+  visible: { 
+    opacity: 1, 
+    letterSpacing: "3rem", 
+    filter: "blur(0px)",
+    transition: { duration: 1.2, ease: [0.25, 1, 0.5, 1], delay: 0.2 } 
+  }
+};
+
 export default function Home() {
-  // Discrete static element fade path
-  const frameFade = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { duration: 0.8, ease: "linear" } }
-  };
-
-  // Typography letter-spacing extension path
-  const textExpand = {
-    hidden: { opacity: 0, letterSpacing: "0rem", filter: "blur(8px)" },
-    visible: { 
-      opacity: 1, 
-      letterSpacing: "2rem", 
-      filter: "blur(0px)",
-      transition: { duration: 1.2, ease: [0.25, 1, 0.5, 1], delay: 0.1 } 
-    }
-  };
-
-  const textExpandRight = {
-    hidden: { opacity: 0, letterSpacing: "0rem", filter: "blur(8px)" },
-    visible: { 
-      opacity: 1, 
-      letterSpacing: "3rem", 
-      filter: "blur(0px)",
-      transition: { duration: 1.2, ease: [0.25, 1, 0.5, 1], delay: 0.2 } 
-    }
-  };
-
   return (
     <main style={{ position: "relative", width: "100%", height: "100vh", backgroundColor: "#000", overflow: "hidden" }}>
       

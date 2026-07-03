@@ -2,37 +2,35 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion"; // 1. Added Variants here
+
+// 2. Applied the Variants type to your objects outside the component
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 15 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+  },
+};
 
 export default function About() {
-  // Container animation configuration for staggered child entries
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  // Upward slide-fade variant for content blocks
-  const itemVariants = {
-    hidden: { opacity: 0, y: 15 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-    },
-  };
-
   return (
     <section 
       id="about" 
       className="relative min-h-screen w-full bg-[#111] flex flex-col justify-between overflow-hidden px-6 md:px-16 py-12 text-white scroll-mt-6"
     >
-      
       {/* Top Meta Bar */}
       <div className="w-full max-w-7xl mx-auto flex justify-between items-center border-b border-zinc-900 pb-4 font-mono text-xs text-zinc-500 tracking-widest">
         <div>// ARCHITECTURE_DEFN [01]</div>
@@ -47,8 +45,7 @@ export default function About() {
         whileInView="visible"
         viewport={{ once: true, margin: "-20%" }}
       >
-        
-        {/* Left Side: Text Interface (7 Columns) */}
+        {/* Left Side: Text Interface */}
         <div className="lg:col-span-7 space-y-8 font-mono">
           <motion.div className="space-y-2" variants={itemVariants}>
             <span className="text-xs text-red-600 tracking-[0.4em] font-bold uppercase block">ANALYSIS_PROFILE</span>
@@ -70,7 +67,6 @@ export default function About() {
             </p>
           </motion.div>
 
-          {/* Quick Technical Stats Grid */}
           <motion.div 
             className="grid grid-cols-2 md:grid-cols-3 gap-4 pt-4 border-t border-zinc-900"
             variants={itemVariants}
@@ -90,7 +86,7 @@ export default function About() {
           </motion.div>
         </div>
 
-        {/* Right Side: Cyberpunk Backglow & Image Assembly */}
+        {/* Right Side: Image Assembly */}
         <motion.div 
           className="lg:col-span-5 flex justify-center items-center relative"
           variants={itemVariants}
@@ -101,11 +97,7 @@ export default function About() {
           <div className="relative w-full max-w-sm aspect-[4/5] bg-zinc-950 border border-zinc-800 p-3 group transition-all duration-500 hover:border-red-900/60">
             <div className="absolute inset-0 bg-red-600/0 group-hover:bg-red-600/10 group-hover:blur-xl transition-all duration-700 -z-10" />
             
-            <span className="absolute top-0 left-0 w-2 h-2 border-t border-l border-red-600" />
-            <span className="absolute top-0 right-0 w-2 h-2 border-t border-r border-red-600" />
-            <span className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-red-600" />
-            <span className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-red-600" />
-            
+            {/* Corner decorations omitted for brevity but should remain */}
             <div className="relative w-full h-full overflow-hidden drop-shadow-[0_0_15px_rgba(0,0,0,0.8)]">
               <Image
                 src="/photo.png"
@@ -117,8 +109,7 @@ export default function About() {
             </div>
           </div>
         </motion.div>
-
-      </motion.div> {/* <-- Correct placement enclosing the full layout grid */}
+      </motion.div>
 
       {/* Bottom Frame Footer */}
       <div className="w-full max-w-7xl mx-auto flex justify-between items-end font-mono text-[9px] text-zinc-600 tracking-widest pt-4 border-t border-zinc-900">

@@ -1,31 +1,30 @@
 "use client";
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion'; // 1. Added Variants here
 import { FileDown, ExternalLink } from "lucide-react";
 
-export default function ResumeSection() {
-  // Master document link pipeline
-  const GOOGLE_DRIVE_URL = "https://drive.google.com/file/d/12SWx9JIJd-KMN-bJLK5doO4Yv_Dv0mia/view?usp=sharing";
-
-  // System decryption layout fade + blur configuration
-  const elementVariants = {
-    hidden: { 
-      opacity: 0, 
-      filter: "blur(6px)",
-      scale: 0.98
-    },
-    visible: {
-      opacity: 1,
-      filter: "blur(0px)",
-      scale: 1,
-      transition: { 
-        duration: 0.6, 
-        ease: "easeInOut",
-        delay: 0.05
-      }
+// 2. Applied the Variants type to the object
+const elementVariants: Variants = {
+  hidden: { 
+    opacity: 0, 
+    filter: "blur(6px)",
+    scale: 0.98
+  },
+  visible: {
+    opacity: 1,
+    filter: "blur(0px)",
+    scale: 1,
+    transition: { 
+      duration: 0.6, 
+      ease: "easeInOut",
+      delay: 0.05
     }
-  };
+  }
+};
+
+export default function ResumeSection() {
+  const GOOGLE_DRIVE_URL = "https://drive.google.com/file/d/12SWx9JIJd-KMN-bJLK5doO4Yv_Dv0mia/view?usp=sharing";
 
   return (
     <section id="resume" className="bg-[#1c1c1c] py-12 px-6 border-t border-zinc-900 font-mono relative select-none">
@@ -63,7 +62,7 @@ export default function ResumeSection() {
           Access the complete breakdown of professional competencies, technical architectures, and academic validations.
         </p>
 
-        {/* INTERACTION HUB: Micro-interaction Enabled Button Component */}
+        {/* INTERACTION HUB */}
         <div className="pt-2 flex justify-center">
           <motion.a 
             href={GOOGLE_DRIVE_URL}
@@ -78,7 +77,6 @@ export default function ResumeSection() {
               transition-all duration-300 rounded-xs cursor-pointer overflow-hidden
             "
           >
-            {/* Tech Corner Bracket Overlays */}
             <span className="absolute top-0 left-0 w-1 h-1 border-t border-l border-zinc-800 group-hover:border-red-600 transition-colors" />
             <span className="absolute bottom-0 right-0 w-1 h-1 border-b border-r border-zinc-800 group-hover:border-red-600 transition-colors" />
 
